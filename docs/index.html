@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchard of the Last Season</title>
+  <meta name="description" content="A top-down defence game made in Unity. Guard six fruit trees for 13 nights with two animals that think for themselves.">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #14110d; color: #e7d8bb; overflow: hidden; }
+    body { font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    #game { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; }
+    #loading, #message { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #14110d; }
+    #message { display: none; }
+    h1 { margin: 0; font-size: 28px; color: #e9b850; }
+    p { margin: 0; max-width: 430px; font-size: 16px; line-height: 1.6; }
+    #bar { width: 240px; max-width: 70vw; height: 6px; border-radius: 3px; background: #3a3228; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: linear-gradient(90deg, #c76b3f, #e9b850); }
+    button { padding: 12px 28px; border: 0; border-radius: 10px; background: #cd6d3c; color: #fff; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="Orchard of the Last Season. W A S D or arrow keys move, Space swings the scythe, F catches fruit."></canvas>
+
+  <div id="loading">
+    <h1>Orchard of the Last Season</h1>
+    <div id="bar"><div id="fill"></div></div>
+    <p id="status">Loading the orchard</p>
+  </div>
+
+  <div id="message">
+    <h1>Orchard of the Last Season</h1>
+    <p id="message-text">This game needs a keyboard. Please open this page on a computer.</p>
+    <button id="anyway" type="button">Open it anyway</button>
+  </div>
+
+  <script src="Build/docs.loader.js"></script>
+  <script>
+    const canvas = document.getElementById("game");
+    const loadingScreen = document.getElementById("loading");
+    const messageScreen = document.getElementById("message");
+    const fill = document.getElementById("fill");
+
+    function showMessage(text, hasButton) {
+      document.getElementById("message-text").textContent = text;
+      document.getElementById("anyway").style.display = hasButton ? "" : "none";
+      messageScreen.style.display = "flex";
+    }
+
+    function startGame() {
+      const settings = {
+        arguments: [],
+        dataUrl: "Build/docs.data.unityweb",
+        frameworkUrl: "Build/docs.framework.js.unityweb",
+        codeUrl: "Build/docs.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Stanley George",
+        productName: "Orchard of the Last Season",
+        productVersion: "1.0"
+      };
+      createUnityInstance(canvas, settings, function (progress) {
+        fill.style.width = Math.round(progress * 100) + "%";
+      }).then(function () {
+        loadingScreen.style.display = "none";
+        canvas.focus();
+      }).catch(function () {
+        showMessage("The game could not start in this browser. Please try a newer version of Chrome, Edge, Firefox or Safari.", false);
+      });
+    }
+
+    // phone and tablet have no keyboard, so tell people before big download
+    const isTouchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (isTouchOnly) {
+      showMessage("This game needs a keyboard. Please open this page on a computer.", true);
+      document.getElementById("anyway").onclick = function () {
+        messageScreen.style.display = "none";
+        startGame();
+      };
+    } else {
+      startGame();
+    }
+  </script>
+</body>
+</html>

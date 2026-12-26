@@ -1,0 +1,32 @@
+# unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+OrchardBuild/
+
+# ide files
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+
+# mac
+.DS_Store
+
+# build outputs
+*.app
+*.apk
+*.unitypackage
+
+# old notes, kept only on this computer
+README_old.md
+_to_delete/
