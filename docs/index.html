@@ -17,6 +17,8 @@
     #bar { width: 240px; max-width: 70vw; height: 6px; border-radius: 3px; background: #3a3228; overflow: hidden; }
     #fill { width: 0; height: 100%; background: linear-gradient(90deg, #c76b3f, #e9b850); }
     button { padding: 12px 28px; border: 0; border-radius: 10px; background: #cd6d3c; color: #fff; font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer; }
+    #back { position: fixed; top: 14px; right: 16px; z-index: 5; padding: 8px 14px; border-radius: 8px; background: rgba(20, 17, 13, 0.72); color: #e7d8bb; font-size: 14px; text-decoration: none; }
+    #back:hover { background: #3a3228; }
   </style>
 </head>
 <body>
@@ -33,6 +35,8 @@
     <p id="message-text">This game needs a keyboard. Please open this page on a computer.</p>
     <button id="anyway" type="button">Open it anyway</button>
   </div>
+
+  <a id="back" href="https://stageor.github.io/#orchard">&larr; Back to all projects</a>
 
   <script src="Build/docs.loader.js"></script>
   <script>
