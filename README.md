@@ -8,7 +8,7 @@ The game is small on purpose. Its real subject is the AI: every character thinks
 
 <a href="https://stageor.github.io/orchard-of-the-last-season/"><img src="docs/images/picture.png" width="760" alt="Night 1 of the game. The farmer and the dog stand in the middle of the orchard. The hedgehog fights a Shambler at the bottom, and another Shambler reaches a tree on the right"></a>
 
-*A real moment from night 1. At the bottom, Thistle fights a Shambler. On the right, another one has just reached a tree. Pip is still with the farmer, because no tree needs repair yet. The two pale trees have already fallen. The list on the left shows what everybody is doing.*
+*A real moment from night 1. At the bottom, Thistle fights a Shambler. On the right, another one has just reached a tree. Pip is still with the farmer, because no tree needs repair yet. The two pale trees have already fallen. The list on the left shows what each character is doing.*
 
 | | |
 |---|---|
@@ -65,15 +65,15 @@ Above all this, yellow birds look for fallen fruit. A flock of black birds comes
 | 12 | Deep Winter | 16 | 12 | 4 |
 | 13 | Deep Winter | 17 | 13 | 4 |
 
-The enemies do not come all at once. They are spread over the first 50 seconds of the night, so there is always somebody new at the edge of the map.
+The enemies do not come all at once. They are spread over the first 50 seconds of the night, so there is always a new enemy at the edge of the map.
 
 </details>
 
 **Three tips**
 
-1. You can not be hurt. If a Stalker is eating a tree, walk into its view. It follows you and leaves the tree alone.
+1. You cannot be hurt. If a Stalker is eating a tree, walk into its view. It follows you and leaves the tree alone.
 2. Pluck fruit when the sky is quiet. Fruit on the ground feeds the yellow birds, but it also feeds the black ones.
-3. Leave small damage to Pip and use your time for the enemies. He repairs, but he can not fight. One Shambler bites twice as fast as Pip repairs, so he can not save a tree while somebody is still eating it.
+3. Leave small damage to Pip and use your time for the enemies. He repairs, but he cannot fight. One Shambler bites twice as fast as Pip repairs, so he cannot save a tree while an enemy is still eating it.
 
 ## The AI
 
@@ -246,7 +246,7 @@ One step is never longer than a thirtieth of a second. On a slow computer the ga
 <details>
 <summary><b>How enemies share a tree and birds share the fruit</b></summary>
 
-If everybody runs to the same point, they stand inside each other and it looks wrong. Two small rules stop this.
+If all of them run to the same point, they stand inside each other and it looks wrong. Two small rules stop this.
 
 - **Enemies stand around a tree.** Each one stays on the side it came from, and enemies that are too close push each other away.
 - **Birds do not all fly to one fruit.** A bird takes the nearest fruit that no closer bird of its own kind is already flying to. Only if all fruit is taken, it goes to the nearest one anyway.
@@ -260,7 +260,7 @@ Both rules are short, and they are in `AStar.cs` and `Enemies.cs`.
 
 - **It looks in a good order.** The search always continues from the place that looks cheapest. A small sorted structure, called a heap, gives this place without reading the whole list.
 - **It does not run all the time.** A Shambler plans a new path every 0.6 seconds. It plans earlier when a tree falls or comes back, or when it is stuck.
-- **Not everybody plans at once.** Each enemy starts its clock at a different moment, so the work is spread out.
+- **They do not all plan at once.** Each enemy starts its clock at a different moment, so the work is spread out.
 
 The code is in `AStar.cs`.
 
